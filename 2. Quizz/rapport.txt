@@ -1,0 +1,42 @@
+Rapport de projet : Quiz de Culture Générale
+1. Aperçu général
+Ce projet est une application web interactive de quiz de culture générale composée de cinq questions. L'utilisateur sélectionne ses réponses parmi trois propositions par question, valide le formulaire, puis reçoit un score accompagné d'un message personnalisé et d'un feedback visuel : chaque bloc de question devient vert pour une bonne réponse ou rouge pour une mauvaise réponse. Une fonctionnalité supplémentaire permet de réinitialiser les couleurs lorsqu'une nouvelle réponse est sélectionnée.
+
+2. Description du HTML et CSS
+L'interface est structurée dans un fichier index.html. Un titre h1 met en valeur le mot "Quizz" grâce à une balise span. Un conteneur .global-container centralise l'ensemble du contenu. Un formulaire .quiz-form contient cinq blocs .question-block, chacun représentant une question avec un énoncé et trois boutons radio. Le premier bouton de chaque groupe est pré-coché avec l'attribut checked. Un bouton "VALIDER ✔️" permet de soumettre les réponses. Une zone .results affiche le titre du résultat, le score et un message d'aide.
+
+Le style dans style.css propose une interface moderne et épurée. Le fond de la page est un dégradé linéaire bleu/gris très clair. Le conteneur principal a une largeur maximale de 800px et est centré. Chaque bloc de question a un fond gris clair, des bords arrondis de 5px et une ombre portée. Les labels et les boutons radio ont un curseur pointer pour indiquer la clicabilité. Le bouton de validation est blanc avec une ombre et change légèrement de couleur au survol. La zone de résultats est blanche avec une ombre. Le message d'aide et le score sont cachés par défaut et apparaissent uniquement après la validation.
+
+3. Fonctionnalité JavaScript (accent principal)
+Le cœur du projet réside dans la logique JavaScript du fichier app.js.
+
+Base de données du quiz :
+
+Un tableau responses stocke les réponses correctes : question 1 = "c" (Napoléon), question 2 = "a" (4 juillet 1776), question 3 = "b" (476 ap. J.-C.), question 4 = "a" (Ljubljana), question 5 = "c" (4,9 millions d'habitants). Un tableau emojis contient des emojis pour personnaliser les messages de résultat selon le score obtenu.
+
+Gestion de l'événement :
+
+Un écouteur d'événement sur le formulaire capte la soumission. La fonction handleSubmit utilise preventDefault() pour éviter le rechargement de la page. Elle crée un tableau results qui stockera true (bonne réponse) ou false (mauvaise réponse). Elle sélectionne tous les boutons radio cochés avec querySelectorAll("input[type='radio']:checked").
+
+Correction et validation :
+
+La boucle forEach parcourt chaque bouton radio coché. Si sa valeur correspond à la réponse attendue dans responses au même index, on ajoute true ; sinon false. Ensuite, deux fonctions sont appelées : showResults(results) pour afficher le score et le message, et addColors(results) pour colorer les blocs.
+
+Affichage des résultats :
+
+La fonction showResults compte le nombre d'erreurs avec results.filter(el => el === false).length. Elle utilise une structure switch pour afficher un message adapté selon le nombre d'erreurs : de 0 erreur (félicitations avec emojis, score 5/5) à 5 erreurs (message encourageant, score 0/5). Chaque cas affiche le titre personnalisé, le message d'aide et le score en passant leur propriété display à block.
+
+Coloration des blocs :
+
+La fonction addColors sélectionne tous les blocs de question avec querySelectorAll(".question-block"). Elle parcourt chaque résultat avec forEach. Si la réponse est correcte, le bloc reçoit un dégradé vert. Si elle est incorrecte, le bloc reçoit un dégradé rouge. Ce feedback visuel est immédiat et remplace le fond gris d'origine.
+
+Réinitialisation des couleurs :
+
+La fonction resetColor est déclenchée dès que l'utilisateur modifie une réponse. Elle sélectionne tous les boutons radio et attache un écouteur d'événement input. e.target est le bouton radio modifié. getAttribute("name") récupère son nom ("q1", "q2"...). .slice(1) supprime la lettre "q" pour ne garder que le chiffre. On soustrait 1 pour obtenir l'index du tableau (0 pour q1, 1 pour q2...). On cible le bloc parent et on réinitialise son fond : couleur grise d'origine et suppression du dégradé.
+
+Points clés de l'expérience utilisateur :
+
+Les blocs de question changent de couleur (vert/rouge) pour un feedback visuel immédiat. Les messages sont personnalisés avec des emojis selon le score. L'utilisateur peut modifier ses réponses et la couleur du bloc correspondant se réinitialise automatiquement. Le calcul se fait sans rechargement de la page, garantissant une expérience fluide.
+
+4. Conclusion
+Ce projet de quiz de culture générale est une application web complète et fonctionnelle. Le JavaScript joue un rôle central en assurant la correction des réponses, le calcul du score, l'affichage dynamique des résultats, la coloration des blocs et la réinitialisation des couleurs. L'architecture choisie (séparation HTML/CSS/JS) facilite la maintenance et l'évolution du projet. Il suffit de modifier les tableaux responses et emojis pour changer les réponses correctes ou les messages sans toucher au reste du code.
